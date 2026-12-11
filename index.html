@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohit Kumar — Software & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Mohit Kumar — BCA Student at D.A.V. College, Abohar building full-stack web applications, database management systems, and AI-assisted developer tools." />
+  <meta property="og:title" content="Mohit Kumar — Software & Full-Stack Developer" />
+  <meta property="og:description" content="Full-Stack Web, VB.NET, JavaScript, TypeScript, C & Database Systems Portfolio." />
+  <meta property="og:url" content="https://mohithardu.github.io/" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: rgba(15, 23, 42, 0.72);
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --emerald: #34d399;
+      --chip-bg: rgba(56, 189, 248, 0.1);
+      --chip-text: #7dd3fc;
+      --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+    }
+
+    html.light {
+      --bg: #f8fafc;
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --bg-card: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-hover: rgba(2, 132, 199, 0.45);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --emerald: #059669;
+      --chip-bg: rgba(2, 132, 199, 0.08);
+      --chip-text: #0369a1;
+      --shadow: 0 20px 45px -20px rgba(15, 23, 42, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.1), transparent 42%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 40;
+      margin: 16px auto 0;
+      max-width: 1080px;
+      padding: 0 24px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .theme-btn:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      margin-bottom: 24px;
+    }
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      margin-bottom: 14px;
+    }
+    .gradient-role {
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--emerald));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero-desc {
+      max-width: 720px;
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-hover); }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 28px 0 64px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .stat-val { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+
+    /* Sections */
+    section { padding: 40px 0; }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    /* Filter Tabs */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+      background: var(--chip-bg);
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .proj-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .proj-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .proj-desc { font-size: 0.93rem; color: var(--text-muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-weight: 500;
+    }
+    .proj-links { display: flex; gap: 14px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .proj-links a {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .proj-links a:hover { color: var(--accent); }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .skill-box h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; }
+
+    /* Education & Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .panel h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; }
+    .panel p, .panel li { color: var(--text-muted); font-size: 0.95rem; }
+    .contact-list { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+    .contact-list a { color: var(--accent); text-decoration: none; font-weight: 600; word-break: break-all; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 28px 0 44px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a.hide-sm { display: none; }
+      .hero { padding-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="nav-wrap">
+    <nav>
+      <a class="brand" href="#top"><span class="brand-dot"></span><span>Mohit Kumar</span></a>
+      <div class="nav-links">
+        <a href="#projects" class="hide-sm">Projects</a>
+        <a href="#skills" class="hide-sm">Skills</a>
+        <a href="#about" class="hide-sm">Education</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle theme">LIGHT</button>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="status-pill"><span class="pulse"></span><span>OPEN TO SOFTWARE &amp; FULL-STACK ROLES</span></div>
+      <h1>Mohit Kumar</h1>
+      <div class="gradient-role">Full-Stack Web, Database &amp; AI Application Developer</div>
+      <p class="hero-desc">
+        Bachelor of Computer Applications (BCA) student at D.A.V. College, Abohar (Panjab University).
+        I build full-stack web applications, relational database management systems, and AI-assisted productivity tools using JavaScript, TypeScript, React, Express.js, Prisma, PostgreSQL, MySQL, C, and VB.NET.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/mohithardu" target="_blank" rel="noopener noreferrer">View GitHub (@mohithardu)</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/mohit-kumar-353b03405/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        <a class="btn btn-secondary" href="mailto:mohithardu0001@gmail.com">mohithardu0001@gmail.com</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Degree</div>
+          <div class="stat-val">BCA (2025–2026)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Institution</div>
+          <div class="stat-val">D.A.V. College, Abohar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Core Focus</div>
+          <div class="stat-val">Full-Stack &amp; SQL</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Location</div>
+          <div class="stat-val">Punjab, India</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Repositories</div>
+          <h2>Featured Projects</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All (6)</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; AI</button>
+          <button class="filter-btn" data-filter="systems">Desktop &amp; Systems</button>
+          <button class="filter-btn" data-filter="automation">Automation</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card" data-category="fullstack">
+          <div>
+            <div class="proj-cat">FULL-STACK · AI WORKSPACE</div>
+            <h3 class="proj-title">Smart Task AI Workspace</h3>
+            <p class="proj-desc">Full-stack MVC task &amp; reminder platform with Express.js REST API, Prisma ORM, PostgreSQL migrations, Swagger UI docs, JWT auth, and Gemini/OpenAI integration.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:14px">
+              <span class="chip">React</span><span class="chip">Express.js</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Swagger</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/mohithardu/smart-task-ai-workspace" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="fullstack">
+          <div>
+            <div class="proj-cat">FULL-STACK · PRODUCTIVITY</div>
+            <h3 class="proj-title">Smart Task &amp; Reminder System</h3>
+            <p class="proj-desc">Task prioritization and automated reminder system featuring a React + Vite frontend, Express backend, Prisma PostgreSQL schema, JWT auth, and custom priority scoring.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:14px">
+              <span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/mohithardu/smart-task-system" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="fullstack">
+          <div>
+            <div class="proj-cat">TYPESCRIPT · CAREER TOOLS</div>
+            <h3 class="proj-title">TalentPulse AI</h3>
+            <p class="proj-desc">Local-first single-column ATS resume architect, 26-rule De-AI humanizer auditor, job sync workspace, and recruiter outreach template engine with OWASP static checks.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:14px">
+              <span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/mohithardu/talentpulse-ai" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="systems">
+          <div>
+            <div class="proj-cat">DESKTOP · 3-TIER ARCHITECTURE</div>
+            <h3 class="proj-title">Gas Agency Management (VB.NET)</h3>
+            <p class="proj-desc">BCA project built in Visual Studio using VB.NET WinForms and MySQL with strict 3-tier BLL/DAL/Models separation for customers, LPG stock, bookings, billing, and reports.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:14px">
+              <span class="chip">VB.NET</span><span class="chip">WinForms</span><span class="chip">MySQL</span><span class="chip">Visual Studio</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/mohithardu/GasAgencyManagement" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="systems">
+          <div>
+            <div class="proj-cat">MULTI-PLATFORM · C &amp; WEB</div>
+            <h3 class="proj-title">Gas Agency Management Suite</h3>
+            <p class="proj-desc">Multi-platform LPG agency management system featuring a C99 console core with binary persistence, modern PWA web UI, Node.js/MySQL API, and Android wrapper.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:14px">
+              <span class="chip">C</span><span class="chip">JavaScript</span><span class="chip">Node.js</span><span class="chip">MySQL</span><span class="chip">Android</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/mohithardu/gas-agency-management-system" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="automation">
+          <div>
+            <div class="proj-cat">PYTHON · AUTOMATION</div>
+            <h3 class="proj-title">Tech Lead Discovery Pipeline</h3>
+            <p class="proj-desc">Python automation script and dark-glass HTML dashboard that queries public Hacker News hiring feeds, classifies roles by tech stack, and manages outreach status locally.</p>
+          </div>
+          <div>
+            <div class="chips" style="margin-bottom:14px">
+              <span class="chip">Python</span><span class="chip">REST APIs</span><span class="chip">HTML5</span><span class="chip">Tailwind CSS</span>
+            </div>
+            <div class="proj-links">
+              <a href="https://github.com/mohithardu/enterprise-client-pipeline" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
+              <a href="https://mohithardu.github.io/enterprise-client-pipeline/" target="_blank" rel="noopener noreferrer">Live Dashboard &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Capabilities</div>
+          <h2>Technical Stack</h2>
+        </div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages</h3>
+          <div class="chips">
+            <span class="chip">JavaScript (ES6+)</span><span class="chip">TypeScript</span><span class="chip">VB.NET</span><span class="chip">C</span><span class="chip">Python</span><span class="chip">SQL</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Frontend &amp; Desktop UI</h3>
+          <div class="chips">
+            <span class="chip">React</span><span class="chip">Vite</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind CSS</span><span class="chip">WinForms</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Backend &amp; Databases</h3>
+          <div class="chips">
+            <span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Prisma ORM</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">JWT Auth</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Tools &amp; Workflow</h3>
+          <div class="chips">
+            <span class="chip">Git &amp; GitHub</span><span class="chip">Visual Studio</span><span class="chip">VS Code</span><span class="chip">Postman</span><span class="chip">Swagger UI</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Background</div>
+          <h2>Education &amp; Contact</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Education</h3>
+          <p><strong>Bachelor of Computer Applications (BCA)</strong></p>
+          <p>D.A.V. College, Abohar · Panjab University</p>
+          <p style="margin-top:6px;">Session 2025 – 2026 · Abohar, Punjab, India</p>
+          <p style="margin-top:14px;">Focused on software engineering fundamentals, relational database modeling, desktop WinForms systems, and modern full-stack web development.</p>
+        </div>
+
+        <div class="panel" id="contact">
+          <h3>Get in Touch</h3>
+          <p>Available for internships, entry-level software engineering roles, and full-stack development collaborations.</p>
+          <ul class="contact-list">
+            <li>Email: <a href="mailto:mohithardu0001@gmail.com">mohithardu0001@gmail.com</a></li>
+            <li>GitHub: <a href="https://github.com/mohithardu" target="_blank" rel="noopener noreferrer">github.com/mohithardu</a></li>
+            <li>LinkedIn: <a href="https://www.linkedin.com/in/mohit-kumar-353b03405/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohit-kumar-353b03405</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> Mohit Kumar · Built cleanly &amp; hosted on GitHub Pages.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('mohit_portfolio_theme');
+    if (savedTheme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+      toggleBtn.textContent = 'DARK';
+    }
+    toggleBtn.addEventListener('click', () => {
+      const isLight = root.classList.toggle('light');
+      root.classList.toggle('dark', !isLight);
+      localStorage.setItem('mohit_portfolio_theme', isLight ? 'light' : 'dark');
+      toggleBtn.textContent = isLight ? 'DARK' : 'LIGHT';
+    });
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
